@@ -13,7 +13,7 @@ export default function App() {
   const {
     state, countdownNum, inputRef,
     duration, muted,
-    startCountdown, reset, setDuration, toggleMute, handleKeydown,
+    startCountdown, reset, setDuration, toggleMute, handleKeydown, handleInput,
   } = useTypingGame();
 
   // High score — persisted in localStorage
@@ -76,6 +76,7 @@ export default function App() {
             countdownNum={countdownNum}
             inputRef={inputRef}
             onStart={startCountdown}
+            onInput={handleInput}
           />
 
           {/* Restart hint */}

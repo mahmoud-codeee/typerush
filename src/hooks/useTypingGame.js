@@ -230,6 +230,36 @@ export function useTypingGame() {
     dispatch({ type: 'TYPE', key: e.key, startTime: startTimeRef.current });
   }, [state.phase, state.paragraph, state.index, startCountdown, reset]);
 
+  /**
+   * Mobile input handler — fires from the hidden <input>'s onInput event.
+   * Mobile keyboards don't reliably fire keydown, so we read e.nativeEvent.data.
+   */
+  const handleInput = useCallback((e) => {
+    if (state.phase !== 'active') return;
+
+    const inputType = e.nativeEvent?.inputType;
+
+    // Backspace on mobile
+    if (inputType === 'deleteContentBackward') {
+      dispatch({ type: 'BACKSPACE' });
+      // Clear the input so it stays empty
+      e.target.value = '';
+      return;
+    }
+
+    const char = e.nativeEvent?.data;
+    if (!char || char.length !== 1) return;
+
+    if (!mutedRef.current) {
+      const isCorrect = char === state.paragraph[state.index];
+      isCorrect ? playCorrect() : playError();
+    }
+
+    dispatch({ type: 'TYPE', key: char, startTime: startTimeRef.current });
+    // Clear the input value so it doesn't accumulate
+    e.target.value = '';
+  }, [state.phase, state.paragraph, state.index]);
+
   return {
     state,
     countdownNum,
@@ -241,5 +271,6 @@ export function useTypingGame() {
     setDuration,
     toggleMute,
     handleKeydown,
+    handleInput,
   };
 }
