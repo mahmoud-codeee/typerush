@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased scroll-smooth;
+  }
+
+  body {
+    @apply bg-bg text-slate-200 font-sans min-h-screen;
+  }
+}
+
+@layer components {
+  /* Blinking cursor shown before the current character */
+  .char-cursor::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: 12%;
+    height: 76%;
+    width: 2px;
+    background-color: #7c6af7;
+    border-radius: 2px;
+    animation: blink 1s step-end infinite;
+  }
+}
+
+@layer utilities {
+  /* Thin scrollbar for the typing area if needed */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #1f1f38 transparent;
+  }
+}
