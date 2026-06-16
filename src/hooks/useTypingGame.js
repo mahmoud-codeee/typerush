@@ -214,6 +214,11 @@ export function useTypingGame() {
 
     if (state.phase !== 'active') return;
 
+    // Hidden input has focus (mobile or after clicking typing area on desktop).
+    // handleInput will process the keystroke via the input event — skip here
+    // to avoid dispatching the same character twice.
+    if (e.target === inputRef.current) return;
+
     if (e.key === 'Backspace') {
       dispatch({ type: 'BACKSPACE' });
       return;
@@ -221,7 +226,6 @@ export function useTypingGame() {
 
     if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey) return;
 
-    // Play sound before dispatching
     if (!mutedRef.current) {
       const isCorrect = e.key === state.paragraph[state.index];
       isCorrect ? playCorrect() : playError();
